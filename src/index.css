@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Pretendard', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #15202b;
+  background: radial-gradient(1200px 800px at 50% -10%, #ffe3e3 0%, #f1f3f6 45%, #e9edf2 100%);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  word-break: keep-all; /* 한국어 줄바꿈 자연스럽게 */
+}
+
+.app-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.5) transparent;
+}
+.app-scroll::-webkit-scrollbar {
+  width: 7px;
+}
+.app-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.45);
+  border-radius: 999px;
+}
+.app-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@layer components {
+  .card {
+    @apply rounded-[28px] bg-white shadow-card border border-slate-100;
+  }
+  .press {
+    @apply active:scale-[0.98] transition-transform duration-150;
+  }
+  /* 좌우 페이지 여백 (iPad 기준 36~48px) */
+  .page-pad {
+    @apply px-8 sm:px-10 lg:px-12;
+  }
+}
